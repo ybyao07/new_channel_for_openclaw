@@ -1,0 +1,29 @@
+{
+  "id": "demo-chat",
+  "channels": [
+    "demo-chat"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "token": {
+        "type": "string",
+        "description": "API token for authentication"
+      },
+      "allowFrom": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of allowed user IDs for DM security"
+      },
+      "dmSecurity": {
+        "type": "string",
+        "enum": ["allowlist", "open", "paired"],
+        "default": "allowlist",
+        "description": "DM security policy"
+      }
+    },
+    "required": []
+  }
+}
