@@ -6,6 +6,11 @@
   "configSchema": {
     "type": "object",
     "properties": {
+      "baseUrl": {
+        "type": "string",
+        "description": "Backend server URL (e.g., http://localhost:8000 or https://api.example.com)",
+        "default": "http://localhost:8000"
+      },
       "token": {
         "type": "string",
         "description": "API token for authentication"

@@ -6,6 +6,7 @@ export const DEMO_CHAT_CHANNEL = "demo-chat" as const;
 export type ResolvedDemoChatAccount = {
   accountId: string | null;
   token?: string;
+  baseUrl?: string | string;
   allowFrom: string[];
   dmPolicy: string | undefined;
 };
@@ -23,7 +24,8 @@ export function resolveDemoChatAccount(
 ): ResolvedDemoChatAccount {
   const section = (cfg.channels as Record<string, any>)?.[DEMO_CHAT_CHANNEL];
   const token = section?.token;
-  
+  const baseUrl = section?.baseUrl || "http://localhost:8000";
+
   // if (!token) {
   //   throw new Error("demo-chat: token is required");
   // }
@@ -31,6 +33,7 @@ export function resolveDemoChatAccount(
   return {
     accountId: accountId ?? null,
     token,
+    baseUrl,
     allowFrom: section?.allowFrom ?? [],
     dmPolicy: section?.dmSecurity,
   };

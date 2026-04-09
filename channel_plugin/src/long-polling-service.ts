@@ -1,12 +1,23 @@
 import { getDemoChatRuntime } from "./runtime.js";
 import { normalizeAllowFrom, isSenderAllowed } from "./access-control.js";
 
-const BACKEND_URL = process.env.DEMO_CHAT_BACKEND_URL || "http://localhost:8000";
+//const BACKEND_URL = process.env.DEMO_CHAT_BACKEND_URL || "http://localhost:8000";
 const POLL_TIMEOUT = 30;
 
 let isRunning = false;
 let lastMessageId: string = "";
 let apiInstance: any = null;
+
+
+function getBackendUrl(): string {
+  if (!apiInstance || !apiInstance.config) {
+    return "http://localhost:8000";
+  }
+  
+  const cfg = apiInstance.config;
+  const channelConfig = (cfg.channels as Record<string, any>)?.["demo-chat"] || {};
+  return channelConfig.baseUrl || "http://localhost:8000";
+}
 
 export function startLongPolling(api: any) {
   if (isRunning) {
@@ -16,7 +27,7 @@ export function startLongPolling(api: any) {
   
   apiInstance = api;
   isRunning = true;
-  console.log(`[demo-chat-long-polling] Starting Long Polling service (backend: ${BACKEND_URL})`);
+  console.log(`[demo-chat-long-polling] Starting Long Polling service (backend: ${getBackendUrl()})`);
   
   pollLoop().catch((error) => {
     console.error("[demo-chat-long-polling] Poll loop error:", error);
@@ -27,7 +38,8 @@ export function startLongPolling(api: any) {
 async function pollLoop() {
   while (isRunning) {
     try {
-      const url = new URL(`${BACKEND_URL}/poll/long`);
+      const backendUrl = getBackendUrl();
+      const url = new URL(`${backendUrl}/poll/long`);
       url.searchParams.append('consumer', 'channel');
       url.searchParams.append('timeout', POLL_TIMEOUT.toString());
       if (lastMessageId) {
@@ -72,7 +84,8 @@ async function pollLoop() {
           lastMessageId = message.id;
           
           try {
-            const ackResponse = await fetch(`${BACKEND_URL}/poll/ack`, {
+            const backendUrl = getBackendUrl();
+            const ackResponse = await fetch(`${backendUrl}/poll/ack`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -95,7 +108,7 @@ async function pollLoop() {
     } catch (error) {
       console.error(`[demo-chat-long-polling] Error:`, error);
       if (isRunning) {
-        await new Promise(resolve => setTimeout(resolve, 5000));
+        await new Promise(resolve => setTimeout(resolve, 30000));
       }
     }
   }
@@ -136,7 +149,8 @@ async function processMessage(message: {
         console.log(`[demo-chat-long-polling] ⛔ Access denied for sender: ${message.from} (dmPolicy=allowlist)`);
         
         try {
-          const response = await fetch(`${BACKEND_URL}/poll/reply`, {
+         const backendUrl = getBackendUrl();
+          const response = await fetch(`${backendUrl}/poll/reply`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -198,8 +212,8 @@ async function processMessage(message: {
           console.log(`[demo-chat-long-polling] Delivering ${kind} reply to backend...`);
           
           try {
-            const response = await fetch(`${BACKEND_URL}/poll/reply`, {
-              method: 'POST',
+            const backendUrl = getBackendUrl();
+            const response = await fetch(`${backendUrl}/poll/reply`, {              method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 'Authorization': 'Bearer demo-token'

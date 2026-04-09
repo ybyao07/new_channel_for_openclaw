@@ -26,6 +26,12 @@ websocket_clients: List[WebSocket] = []
 message_events: Dict[str, asyncio.Event] = defaultdict(asyncio.Event)
 
 
+def get_timestamp() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+def log(message: str):
+    print(f"[{get_timestamp()}] {message}")
+
 def get_next_message_id() -> str:
     global message_counter
     message_counter += 1
@@ -84,7 +90,7 @@ async def send_message(request: SendMessageRequest):
     
     message_queues[request.to].append(poll_message)
     sent_messages.append(poll_message)
-    print(f"[Backend] 用户消息已加入队列: {poll_message['id']}")
+    log(f"[Backend] 用户消息已加入队列: {poll_message['id']}")
     
     notify_new_message("channel")
     
@@ -213,7 +219,7 @@ async def long_poll_messages(
                 messages = filtered_messages
         
         if messages:
-            print(f"[Long Polling] 返回 {len(messages)} 条新消息给 {consumer}")
+            log(f"[Long Polling] 返回 {len(messages)} 条新消息给 {consumer}")
             return {
                 "messages": messages,
                 "last_message_id": messages[-1]["id"],
@@ -222,7 +228,7 @@ async def long_poll_messages(
         
         elapsed = asyncio.get_event_loop().time() - start_time
         if elapsed >= timeout:
-            print(f"[Long Polling] 超时，返回空响应给 {consumer}")
+            log(f"[Long Polling] 超时，返回空响应给 {consumer}")
             return {
                 "messages": [],
                 "last_message_id": last_message_id,
@@ -255,7 +261,7 @@ async def acknowledge_message(request: dict):
         removed_count += original_length - len(message_queues[user_id])
     
     if removed_count > 0:
-        print(f"[Polling] Acknowledged and removed message: {message_id}")
+        log(f"[Polling] Acknowledged and removed message: {message_id}")
         return {
             "success": True,
             "message_id": message_id,
@@ -281,7 +287,7 @@ async def send_and_queue_message(request: SendMessageRequest):
     sent_messages.append(poll_message)
 
     message_queues[request.to].append(poll_message)
-    print(f"[Polling] Queued outgoing message: {poll_message['id']}")
+    log(f"[Polling] Queued outgoing message: {poll_message['id']}")
     
     notify_new_message("channel")
     
@@ -310,7 +316,7 @@ async def receive_reply(request: dict):
     }
     
     message_queues[to_user].append(reply_message)
-    print(f"[Backend] 收到 channel 回复: {reply_message['id']}")
+    log(f"[Backend] 收到 channel 回复: {reply_message['id']}")
     
     notify_new_message("frontend")
     
@@ -318,7 +324,7 @@ async def receive_reply(request: dict):
         try:
             await ws_client.send_json(reply_message)
         except Exception as e:
-            print(f"❌ 发送 WebSocket 消息失败: {e}")
+            log(f"❌ 发送 WebSocket 消息失败: {e}")
     
     return {
         "success": True,

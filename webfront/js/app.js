@@ -268,8 +268,8 @@ async function startLongPolling() {
             console.error('Long Polling 失败:', error);
             updatePollingStatus('错误');
             
-            // 等待 5 秒后重试
-            await new Promise(resolve => setTimeout(resolve, 5000));
+            // 等待 30 秒后重试
+            await new Promise(resolve => setTimeout(resolve, 30000));
         }
     }
     

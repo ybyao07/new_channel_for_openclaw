@@ -1,5 +1,5 @@
 // API 基础配置
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = 'http://47.114.74.62:8000';
 
 // API 客户端类
 class DemoChatAPI {

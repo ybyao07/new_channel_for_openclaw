@@ -33,7 +33,7 @@ export const demoChatPlugin = createChatChannelPlugin<ResolvedDemoChatAccount>({
       idLabel: "Demo Chat username",
       message: "Send this code to verify your identity:",
       notify: async (params: any) => {
-        const client = createDemoChatClient("demo-token");
+        const client = createDemoChatClient("demo-token", params.account.baseUrl);
         await client.sendDm(params.id, `Pairing code: ${params.message}`);
       },
     },
@@ -46,12 +46,12 @@ export const demoChatPlugin = createChatChannelPlugin<ResolvedDemoChatAccount>({
   outbound: {
     deliveryMode: "direct",
     sendText: async (params: any) => {
-      const client = createDemoChatClient("demo-token");
+      const client = createDemoChatClient("demo-token", params.account.baseUrl);
       const result = await client.sendMessage(params.to, params.text);
       return { channel: "demo-chat", messageId: result.id };
     },
     sendMedia: async (params: any) => {
-      const client = createDemoChatClient("demo-token");
+      const client = createDemoChatClient("demo-token", params.account.baseUrl);
       const result = await client.sendFile(params.to, params.filePath);
       return { channel: "demo-chat", messageId: result.id };
     },
@@ -72,7 +72,7 @@ export function startPolling(onMessage: (message: any) => Promise<void>) {
     await onMessage(message);
   });
   
-  pollingClient.startPolling(5000);
+  pollingClient.startPolling(30000);
   isPolling = true;
   console.log("[demo-chat] HTTP Polling started (interval: 5s)");
 }

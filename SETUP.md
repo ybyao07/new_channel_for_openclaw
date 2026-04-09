@@ -52,6 +52,7 @@ npm run build
   "channels": {
     "demo-chat": {
       "enabled": true,
+      "backendUrl": "http://localhost:8000",  //修改成backend的公网地址
       "allowFrom": ["user1", "user2"], //按需配置白名单
       "dmSecurity": "allowlist"
     }
@@ -86,6 +87,7 @@ cd backend
 
 ##  开启前端
 
+如果backend服务部署在公网环境，开启前端时需要修改webfront的api.js 中的API_BASE_URL 为带http协议的公网地址
 进入webfront，打开index.html
 
 ## 常见问题
