@@ -77,6 +77,17 @@ openclaw plugins list | grep demo-chat
 openclaw channels list | grep demo-chat
 ```
 
+## 启动backend服务
+
+```bash
+cd backend
+./start.sh
+```
+
+##  开启前端
+
+进入webfront，打开index.html
+
 ## 常见问题
 
 ### Q: npm link 失败怎么办？
