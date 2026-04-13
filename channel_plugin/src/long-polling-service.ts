@@ -139,7 +139,7 @@ async function processMessage(message: {
     const dmPolicy = channelConfig.dmSecurity || "allowlist";
     const allowFrom = channelConfig.allowFrom || [];
     
-    const isOpenClawReply = message.from === "openclaw" || message.from === "assistant";
+    const isOpenClawReply = message.from === "openclaw-agent" || message.from === "assistant";
     
     if (!isOpenClawReply && dmPolicy === "allowlist") {
       const normalizedAllowFrom = normalizeAllowFrom(allowFrom);
@@ -157,7 +157,7 @@ async function processMessage(message: {
               'Authorization': 'Bearer demo-token'
             },
             body: JSON.stringify({
-              from: "openclaw",
+              from: "openclaw-agent",
               to: message.from,
               text: `⛔ 访问受限\n\n您的用户ID：${message.from}\n\n请联系管理员将此ID添加到允许列表中。`,
             }),
@@ -219,7 +219,7 @@ async function processMessage(message: {
                 'Authorization': 'Bearer demo-token'
               },
               body: JSON.stringify({
-                from: "openclaw",
+                from: "openclaw-agent",
                 to: message.from,
                 text: payload.text || "",
               }),

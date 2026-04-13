@@ -300,10 +300,14 @@ async def send_and_queue_message(request: SendMessageRequest):
 
 @app.post("/poll/reply", tags=["Polling"])
 async def receive_reply(request: dict):
-    from_user = request.get("from", "openclaw")
-    to_user = request.get("to", "user")
-    text = request.get("text", "")
+    from_user = request.get("from")
+    to_user = request.get("to")
+    text = request.get("text")
     
+    if not from_user:
+        raise HTTPException(status_code=400, detail="from is required")
+    if not to_user:
+        raise HTTPException(status_code=400, detail="to is required")
     if not text:
         raise HTTPException(status_code=400, detail="text is required")
     
@@ -347,6 +351,22 @@ async def get_polling_stats():
         }
     
     return stats
+
+
+@app.get("/poll/queues", tags=["Polling"])
+async def get_queues_detail():
+    result = {
+        "total_queues": len(message_queues),
+        "queues": {}
+    }
+    
+    for user_id, queue in message_queues.items():
+        result["queues"][user_id] = {
+            "message_count": len(queue),
+            "messages": queue
+        }
+    
+    return result
 
 
 @app.websocket("/ws")

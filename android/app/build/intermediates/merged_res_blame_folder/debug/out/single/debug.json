@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/xml_backup_rules.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/layout_activity_main.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/xml_data_extraction_rules.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/layout_activity_queue_detail.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/activity_queue_detail.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/layout_item_message.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/item_message.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/layout_item_queue_message.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/item_queue_message.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/layout_item_queue.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/item_queue.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/layout_dialog_settings.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/dialog_settings.xml"
+    },
+    {
+        "merged": "com.example.demochat.app-merged_res-37:/layout_activity_main.xml.flat",
+        "source": "com.example.demochat.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-merged_res-37:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/drawable/ic_launcher_foreground.xml"
+    }
+]

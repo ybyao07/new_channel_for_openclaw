@@ -112,14 +112,6 @@ export class DemoChatClient {
     }
   }
 
-  async getUserInfo(userId: string): Promise<{ id: string; name: string } | null> {
-    console.log(`[DemoChat] Getting user info for ${userId}`);
-    return {
-      id: userId,
-      name: `User-${userId}`,
-    };
-  }
-
   setMessageCallback(callback: (message: PollMessage) => Promise<void>) {
     this.onMessageCallback = callback;
   }

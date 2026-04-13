@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-mergeDebugResources-36:/layout/activity_queue_detail.xml",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/activity_queue_detail.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-mergeDebugResources-36:/layout/item_queue.xml",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/item_queue.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-mergeDebugResources-36:/layout/dialog_settings.xml",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/dialog_settings.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-mergeDebugResources-36:/layout/activity_main.xml",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-mergeDebugResources-36:/layout/item_message.xml",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/item_message.xml"
+    },
+    {
+        "merged": "com.example.demochat.app-mergeDebugResources-36:/layout/activity_main.xml",
+        "source": "com.example.demochat.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-mergeDebugResources-36:/layout/item_queue_message.xml",
+        "source": "/Users/ybyao07/.gradle/daemon/8.0/com.example.demochat.app-main-39:/layout/item_queue_message.xml"
+    }
+]
